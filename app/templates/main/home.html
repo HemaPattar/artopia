@@ -7,8 +7,11 @@
 {% block main_class %}splash{% endblock %}
 
 {% block content %}
-<h1 class="splash-title">Artopia</h1>
-<p class="splash-line">Where imagination becomes art.</p>
-<p class="splash-line">Your AI mentor guides every step, and you create the art.</p>
-<a class="btn" href="#">Get started</a>
+<h1 class="splash-logo-wrap">
+  <img class="splash-logo"
+       src="{{ url_for('static', filename='img/logo-white.png') }}"
+       alt="Artopia – Where Imagination Becomes Art">
+</h1>
+<p class="splash-line">AI guides the artist. The artist creates the art</p>
+<a class="btn" href="#">Get started <span aria-hidden="true">→</span></a>
 {% endblock %}

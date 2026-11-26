@@ -3,6 +3,8 @@
   --text: #2b2b2b;
   --accent: #d9534f;
   --muted: #777;
+  --navy: #05306e;
+  --ink: #14142b;
 }
 
 * {
@@ -44,6 +46,13 @@ nav a {
   padding: 0 1rem;
 }
 
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+}
+
+/* ---------- Splash page ---------- */
 .splash {
   min-height: 100vh;
   display: flex;
@@ -52,36 +61,43 @@ nav a {
   justify-content: center;
   text-align: center;
   padding: 1rem;
+  background: url("../img/splash-bg.jpg") center / cover no-repeat;
 }
 
-.splash-title {
-  font-size: 4rem;
-  color: var(--accent);
-  margin: 0 0 1rem;
+.splash-logo-wrap {
+  margin: 0;
+}
+
+.splash-logo {
+  display: block;
+  width: min(720px, 90vw);
+  height: auto;
+  mix-blend-mode: multiply;
 }
 
 .splash-line {
-  font-size: 1.25rem;
-  margin: 0.25rem 0;
-  max-width: 32rem;
+  margin: 1.5rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  color: var(--ink);
 }
 
 .btn {
-  margin-top: 2rem;
-  padding: 0.75rem 2rem;
-  background: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+  padding: 0.9rem 2.5rem;
+  background: var(--navy);
   color: #fff;
   border-radius: 999px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 600;
+  transition: transform 0.15s ease;
 }
 
 .btn:hover {
-  opacity: 0.9;
-}
-
-.site-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  color: var(--muted);
+  transform: scale(1.04);
 }
