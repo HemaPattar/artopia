@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Edit profile – Artopia{% endblock %}
+{% block body_class %}app{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+  <h1>Edit your profile</h1>
+  <form method="post">
+    <label for="display_name">Display name</label>
+    <input id="display_name" name="display_name" maxlength="50"
+           value="{{ request.form.get('display_name', profile['display_name'] or '') }}" required>
+
+    <label for="bio">Bio</label>
+    <textarea id="bio" name="bio" rows="5" maxlength="500">{{ request.form.get('bio', profile['bio'] or '') }}</textarea>
+
+    <button class="btn" type="submit">Save changes</button>
+  </form>
+  <p class="auth-switch">
+    <a href="{{ url_for('profiles.view', username=g.user['username']) }}">Cancel</a>
+  </p>
+</section>
+{% endblock %}

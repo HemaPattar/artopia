@@ -16,8 +16,7 @@
       <a href="#">Explore</a>
       <a href="#">Challenges</a>
       <a href="#">Community</a>
-      <a href="#">Profile</a>
-      <a class="nav-create" href="#">Create</a>
+      <a class="{{ 'active' if request.blueprint == 'profiles' }}" href="{{ url_for('profiles.mine') }}">Profile</a>      <a class="nav-create" href="#">Create</a>
       <a href="{{ url_for('auth.logout') }}">Log out</a>
     </nav>
     {% endif %}

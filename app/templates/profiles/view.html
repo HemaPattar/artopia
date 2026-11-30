@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile.display_name }} – Artopia{% endblock %}
+{% block body_class %}app{% endblock %}
+
+{% block content %}
+<section class="profile-header">
+  <div class="avatar">{{ (profile.display_name or profile.username)[:1]|upper }}</div>
+  <div>
+    <h1>{{ profile.display_name }}</h1>
+    <p class="profile-handle">@{{ profile.username }} · Joined {{ profile.created_at[:10] }}</p>
+    {% if g.user["id"] == profile.id %}
+      <a class="pill" href="{{ url_for('profiles.edit') }}">Edit profile</a>
+    {% endif %}
+  </div>
+</section>
+
+{% if profile.bio %}
+  <p class="profile-bio">{{ profile.bio }}</p>
+{% else %}
+  <p class="profile-bio muted">No bio yet.</p>
+{% endif %}
+
+<section class="profile-artworks">
+  <h2>Artwork</h2>
+  <p class="muted">Uploaded artwork will appear here.</p>
+</section>
+{% endblock %}
