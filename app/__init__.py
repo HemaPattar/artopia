@@ -15,5 +15,8 @@ def create_app():
 
     from app.main.routes import bp as main_bp
     app.register_blueprint(main_bp)
+    
+    from app.auth.routes import bp as auth_bp
+    app.register_blueprint(auth_bp)
 
     return app

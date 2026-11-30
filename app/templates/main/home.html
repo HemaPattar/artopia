@@ -1,17 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Artopia – Where Imagination Becomes Art{% endblock %}
-
-{% block header %}{% endblock %}
-{% block footer %}{% endblock %}
-{% block main_class %}splash{% endblock %}
+{% block title %}Home – Artopia{% endblock %}
 
 {% block content %}
-<h1 class="splash-logo-wrap">
-  <img class="splash-logo"
-       src="{{ url_for('static', filename='img/logo-white.png') }}"
-       alt="Artopia – Where Imagination Becomes Art">
-</h1>
-<p class="splash-line">AI guides the artist. The artist creates the art</p>
-<a class="btn" href="#">Get started <span aria-hidden="true">→</span></a>
+<h1>Welcome, {{ g.user["username"] }}!</h1>
+<p>Your home page will be built next.</p>
+<p><a href="{{ url_for('auth.logout') }}">Log out</a></p>
 {% endblock %}
