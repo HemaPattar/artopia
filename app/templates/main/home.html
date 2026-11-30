@@ -1,9 +1,46 @@
 {% extends "base.html" %}
 
 {% block title %}Home – Artopia{% endblock %}
+{% block body_class %}app{% endblock %}
 
 {% block content %}
-<h1>Welcome, {{ g.user["username"] }}!</h1>
-<p>Your home page will be built next.</p>
-<p><a href="{{ url_for('auth.logout') }}">Log out</a></p>
+<section class="home-hero">
+  <h1>Your imagination has no limits.</h1>
+  <p>Learn to create art that is uniquely yours.</p>
+  <a class="pill" href="#">AI Art Mentor</a>
+</section>
+
+<section class="card-grid">
+  <a class="card card-lab" href="#">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+      <path d="M9 18h6"/><path d="M10 22h4"/>
+    </svg>
+    <h2>Creativity Lab</h2>
+    <p>Practice imagination</p>
+  </a>
+
+  <a class="card card-space" href="#">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+      <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+      <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+      <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7H16c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2z"/>
+    </svg>
+    <h2>My Art Space</h2>
+    <p>Showcase your work</p>
+  </a>
+
+  <a class="card card-community" href="#">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.9"/>
+      <path d="M16 3.1a4 4 0 0 1 0 7.8"/>
+    </svg>
+    <h2>Artist Community</h2>
+    <p>Discover and connect with artists.</p>
+  </a>
+</section>
 {% endblock %}

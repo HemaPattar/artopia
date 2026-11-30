@@ -6,13 +6,21 @@
   <title>{% block title %}Artopia{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   {% block header %}
   <header class="site-header">
-    <a class="logo" href="{{ url_for('main.splash') }}">Artopia</a>
-    <nav>
-      <a href="{{ url_for('main.home') }}">Home</a>
+    <a class="logo" href="{{ url_for('main.home' if g.user else 'main.splash') }}">Artopia</a>
+    {% if g.user %}
+    <nav class="main-nav">
+      <a class="{{ 'active' if request.endpoint == 'main.home' }}" href="{{ url_for('main.home') }}">Home</a>
+      <a href="#">Explore</a>
+      <a href="#">Challenges</a>
+      <a href="#">Community</a>
+      <a href="#">Profile</a>
+      <a class="nav-create" href="#">Create</a>
+      <a href="{{ url_for('auth.logout') }}">Log out</a>
     </nav>
+    {% endif %}
   </header>
   {% endblock %}
 
